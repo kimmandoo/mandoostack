@@ -65,6 +65,9 @@ agent's format but have not been install-tested.
 Agents that read the [Agent Skills](https://agentskills.io) format can also load the skills without a
 plugin. Copy `plugins/mandoo/skills/*` into the agent's skills directory (such as `.agents/skills/`).
 
+Agents without skill support can take the rules as plain instructions: append [PROMPT.md](PROMPT.md)
+to the agent's instruction file (such as `CLAUDE.md`, `AGENTS.md`, or `GEMINI.md`).
+
 ## Uninstall
 
 | Agent | Uninstall |
