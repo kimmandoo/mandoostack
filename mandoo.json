@@ -27,5 +27,106 @@
     }
   ],
   "homepage": "https://github.com/kimmandoo/mandoostack",
-  "repository": "https://github.com/kimmandoo/mandoostack"
+  "repository": "https://github.com/kimmandoo/mandoostack",
+  "rules": [
+    {
+      "name": "Wrap",
+      "short": "Seal the scope. Nothing leaks past the wrapper.",
+      "meaning": "Seal the scope. Touch only what was asked; nothing leaks past the wrapper.",
+      "breaks": "Drive-by refactors, \"while I'm here\" edits, scope creep"
+    },
+    {
+      "name": "Fill",
+      "short": "Real filling only. Facts from reading, claims from running.",
+      "meaning": "Real filling only. Facts come from reading, claims from running.",
+      "breaks": "Guessing about unread code, padding, invented commands"
+    },
+    {
+      "name": "Pleat",
+      "short": "Small folds, each checked before the next.",
+      "meaning": "Small folds. Each step is small and checked before the next.",
+      "breaks": "Big-bang changes, unchecked chains of edits"
+    },
+    {
+      "name": "Steam",
+      "short": "Not served raw. Nothing is done until fresh output proves it.",
+      "meaning": "Not served raw. Nothing is \"done\" until output produced after the last edit proves it.",
+      "breaks": "\"Should work\", stale test runs, partial results called complete"
+    },
+    {
+      "name": "Serve",
+      "short": "Every skill ends with a receipt: Result, Evidence, Next.",
+      "meaning": "Hand it over plainly. Every skill ends with a receipt.",
+      "breaks": "Vague summaries, hidden failures, no next step"
+    }
+  ],
+  "skills": [
+    {
+      "name": "guide",
+      "when": "You do not know where to start",
+      "example": "/mandoo:guide We need webhook retries, and two payment tests are already red.",
+      "does": "Checks `git status`, separates the failing tests from the feature work, and names the skill sequence to run."
+    },
+    {
+      "name": "clarify",
+      "when": "The request is vague or its scope is unsettled",
+      "example": "/mandoo:clarify Add rate limiting to the public API.",
+      "does": "Reads existing code first, asks up to 4 decision-changing questions, and locks a confirmed wrapper (`Goal`, `Targets`, `In / Out`, `Done when`, `Defaults`)."
+    },
+    {
+      "name": "plan",
+      "when": "A settled goal that takes several steps",
+      "example": "/mandoo:plan Rate-limit /v1/* per API key with a sliding window.",
+      "does": "Writes small folds backed by `file:line` facts and verified check commands, modifying no repo files."
+    },
+    {
+      "name": "grill-me",
+      "when": "A plan you do not fully trust",
+      "example": "/mandoo:grill-me Stress-test the rate-limit plan before we build.",
+      "does": "Verifies code premises, challenges fragile assumptions (up to 4 forks per round), and records verdicts in a ledger."
+    },
+    {
+      "name": "build",
+      "when": "An approved plan or a confirmed one-fold wrapper",
+      "example": "/mandoo:build Implement the approved rate-limit plan.",
+      "does": "Records pre-existing baseline failures, executes one fold at a time with its check, and stops if reality breaks the plan."
+    },
+    {
+      "name": "debug",
+      "when": "A failure with no known cause",
+      "example": "/mandoo:debug Checkout intermittently returns 409 on retry.",
+      "does": "Reproduces and measures the failure, narrows 2–3 suspects with probes, fixes the root cause, and adds a regression test."
+    },
+    {
+      "name": "tidy",
+      "when": "Changes heavier than they need to be",
+      "example": "/mandoo:tidy src/billing/retry.ts",
+      "does": "Simplifies the named target (or only the current `git diff` hunks), keeps *why* comments, and matches the recorded baseline."
+    },
+    {
+      "name": "verify",
+      "when": "A \"done\" claim that still needs proof",
+      "example": "/mandoo:verify Are the rate-limit changes ready to commit?",
+      "does": "Audits `git status`/`git diff` against the wrapper, runs fresh post-edit checks, and grades **COOKED**, **HALF**, **BURNT**, or **RAW**."
+    },
+    {
+      "name": "commit",
+      "when": "Verified changes ready to keep",
+      "example": "/mandoo:commit",
+      "does": "Matches `git log` style, guards secrets, stages explicit paths or hunks, checks each split commit, and writes atomic local commits."
+    },
+    {
+      "name": "handoff",
+      "when": "Work pausing, or resuming after a gap",
+      "example": "/mandoo:handoff We stop here; another agent continues tomorrow.",
+      "does": "Reads `git status`/`git diff --stat`, packs the wrapper, fold position, baseline failures, last proof, and open forks into one note, and names the resume step."
+    }
+  ],
+  "invoke": [
+    { "agents": "Claude Code, Antigravity, Devin", "form": "/<plugin>:<skill>", "example": "/mandoo:guide" },
+    { "agents": "omp", "form": "/skill:<skill>", "example": "/skill:guide" },
+    { "agents": "Codex", "form": "$<skill>", "example": "$guide" },
+    { "agents": "Hermes Agent", "form": "<plugin>:<skill>", "example": "mandoo:guide" },
+    { "agents": "Cursor, standalone skills", "form": "/<skill>", "example": "/guide" }
+  ]
 }
