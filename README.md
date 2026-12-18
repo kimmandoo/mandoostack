@@ -170,7 +170,7 @@ Examples below use `/mandoo:<skill>`; swap in your agent's form from **Invoke**.
   - Matches `git log` style, guards secrets, stages explicit paths or hunks, checks each split commit, and writes atomic local commits.
 - **`handoff`**: `/mandoo:handoff We stop here; another agent continues tomorrow.`
   - Reads `git status`/`git diff --stat`, packs the wrapper, fold position, baseline failures, last proof, and open forks into one note, and names the resume step.
-<!-- /render:examples -->
+  <!-- /render:examples -->
 
 `tidy` with no path simplifies only the current `git diff` hunks.
 
