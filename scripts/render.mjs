@@ -119,11 +119,11 @@ function blocksFor(cfg, skills) {
     rules: table(["Rule", "Meaning", "Breaks when"], cfg.rules.map((r) => [`**${r.name}**`, r.meaning, r.breaks])),
     "rules-short": table(["Rule", "Meaning"], cfg.rules.map((r) => [`**${r.name}**`, r.short])),
     "rules-list": cfg.rules.map((r) => `- **${r.name}**: ${r.meaning}`).join("\n") + "\n",
-    skills: table(["Skill", "Motto", "When"], skills.map((s) => [`\`${s.name}\``, s.motto, s.when])),
+    skills: table(["Skill", "When to use", "Motto"], skills.map((s) => [`\`${s.name}\``, s.when, `*${s.motto}*`])),
     situations: table(["Situation", "Start with"], skills.filter((s) => s.name !== "guide").map((s) => [s.when, `\`${s.name}\``])),
     invoke: table(["Agent", "Form", "Example"], cfg.invoke.map((i) => [i.agents, `\`${i.form}\``, `\`${i.example}\``])),
     "invoke-list": cfg.invoke.map((i) => `- ${i.agents}: \`${i.form}\``).join("\n") + "\n",
-    examples: table(["Skill", "Example prompt", "What it does"], skills.map((s) => [`\`${s.name}\``, `\`${s.example}\``, s.does])),
+    examples: skills.map((s) => `- **\`${s.name}\`**: \`${s.example}\`\n  - ${s.does}`).join("\n") + "\n",
   };
 }
 
@@ -152,9 +152,6 @@ function pluginReadme(cfg, plugin, blocks) {
     "",
     `Full documentation: ${cfg.homepage}`,
     "",
-    "## The mandoo way",
-    "",
-    blocks.rules + "",
     "## The course",
     "",
     blocks.course + "",
@@ -167,6 +164,9 @@ function pluginReadme(cfg, plugin, blocks) {
     "Examples use `/mandoo:<skill>`; swap in your agent's form from **Invoke**.",
     "",
     blocks.examples + "",
+    "## The mandoo way",
+    "",
+    blocks.rules + "",
     "## The receipt",
     "",
     "Every skill ends its run with this block. A question round in the middle of `clarify` or `grill-me` is not the end of the run and needs no receipt.",
