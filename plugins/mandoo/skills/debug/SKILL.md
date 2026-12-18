@@ -1,6 +1,6 @@
 ---
 name: debug
-description: 'Use when a bug, error, or failure has an unknown cause: "why does this fail", "traceback", "fix this bug". Finds and fixes the root cause instead of masking the symptom.'
+description: 'Use when a bug, error, test failure, or crash has an unknown cause: "why does this fail", "traceback", "fix this bug". Don''t use for refactoring working code without a failure (use tidy). Finds and fixes the root cause instead of masking symptoms.'
 ---
 
 # debug
@@ -11,25 +11,25 @@ Serves: **Fill** (facts from reading, claims from running), **Steam** (nothing i
 
 ## Steps
 
-1. **Reproduce.** The smallest command or input that shows the failure. For a flaky failure, measure how often it fails. Cannot reproduce: report that first.
-2. **Suspect.** Two or three candidate causes, each with the observation that would rule it out.
-3. **Narrow.** Run the cheapest observation first. Temporary logging or probes are fine; a fix on a guess is not. Remove the probes before the fix lands.
-4. **Name it.** One sentence: "X makes Y become Z."
-5. **Fix it.** Repair the cause. Search for the same tear elsewhere: fix it where it is part of the same failure, and list the rest for the user.
-6. **Prove it.** Rerun the step 1 reproduction and the existing tests. When the project has tests, add the reproduction as one.
+1. **Reproduce.** Find the smallest command or input that triggers the failure. For a flaky failure, measure its failure rate over repeated runs. Cannot reproduce: report that first and stop before guessing fixes.
+2. **Suspect.** List two or three candidate causes, each paired with the observation that rules it in or out.
+3. **Narrow.** Run the cheapest observation first. Temporary probes or logs are fine; guessing a fix is not. Remove every probe before the fix lands. If two full rounds of suspects are ruled out without isolating the cause, pause and report what was eliminated before widening the search.
+4. **Name it.** State the mechanism in one sentence: "X makes Y become Z."
+5. **Fix it.** Repair the root cause. Search for the same tear elsewhere: fix another site only if it is part of the same failure and covered by a check; list any remaining look-alikes for the user.
+6. **Prove it.** Rerun the step 1 reproduction and the existing test suite. When the project has tests, capture the reproduction as a regression test.
 
 ## Done when
 
-The reproduction passes (for a flaky failure, over enough runs to beat the measured rate) and no existing test broke.
+The reproduction passes (for a flaky failure, across enough runs to beat the measured failure rate), probes are removed, and no existing test regressed.
 
 ## Never
 
-Swallow the error, route around it with a condition, edit a test's expectation to make it pass, or ship a "probably this" fix.
+Swallow an error, route around symptoms with a guard that hides bad state, weaken a test's assertion to force green, or ship a "probably this" fix.
 
 ## Receipt
 
 ```
 Result:   cause: <one sentence>; fixed at <file:line>
-Evidence: reproduction before -> after
+Evidence: reproduction output before -> after, plus regression test run
 Next:     verify
 ```

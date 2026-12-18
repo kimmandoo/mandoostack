@@ -1,6 +1,6 @@
 ---
 name: plan
-description: 'Use when multi-step work needs an implementation plan: "plan this", "how should we build it". Writes the plan only; changes no code.'
+description: 'Use when multi-step work needs an implementation plan: "plan this", "how should we build it". Don''t use for vague goals without settled scope (use clarify) or executing approved steps (use build). Writes the plan only; changes no repo files.'
 ---
 
 # plan
@@ -11,39 +11,40 @@ Serves: **Pleat** (small steps, each checked), **Fill** (facts from reading, cla
 
 ## Weigh it
 
-- **One fold**: doable and checkable in one pass. One paragraph.
-- **Few folds**: at most one decision, no risk. A short list.
+- **One fold**: doable and checkable in one pass. One paragraph naming `file:line`, the change, and the exact check.
+- **Few folds**: at most one decision, low risk. A numbered list of folds, each with its exact check.
 - **Full pleat**: anything else. The form below. When unsure, go heavier.
 
 ## Full pleat
 
 ```
 ## Goal / Done when
-## Facts       read from the code, with file:line
+## Facts       verified from code or read-only probes, with file:line
 ## Decisions   options, choice, reason
-## Folds       each = one change + the exact check that proves it
-## Risks       and how to undo
+## Folds       each = exact target + one change + the verified check command/output
+## Risks       failure mode and how to undo
 ```
 
 ## Rules
 
 - Facts and proposals live in different sections. No claims about unread code.
-- Every fold names a real check: an actual command, test name, or observable result. Never "run the tests".
-- Replace cleanly: move every caller inside the repository in the same change and leave no shims. A public interface with outside callers changes only by an explicit decision.
-- No TODO or "later". What cannot be done is marked blocked, with the reason.
+- Every fold names a real check: an actual command, test filter, or observable output verified to exist (read-only probes such as `--help`, test listing, or dry checks are encouraged; never invent commands or write "run the tests").
+- Replace cleanly: when many internal callers exist, migrate them across small checkable folds if needed, leaving zero shims or dead paths by the final fold. Public interfaces with outside callers change only by explicit decision.
+- When amending a plan after `grill-me` or user feedback, rewrite the affected sections cleanly instead of tacking on addenda.
+- No `TODO` or "later". Anything blocked is marked `BLOCKED` with its reason.
 
 ## Done when
 
-The user approved the plan.
+The plan is presented and the user approves it (or asks for `grill-me` / revisions).
 
 ## Never
 
-Edit code, run tests, or commit.
+Edit repository files, mutate state, or commit.
 
 ## Receipt
 
 ```
 Result:   plan approved | awaiting approval
-Evidence: the plan (inline or path)
+Evidence: the plan (inline or plan artifact) and verified check commands
 Next:     grill-me if trust is low, otherwise build
 ```

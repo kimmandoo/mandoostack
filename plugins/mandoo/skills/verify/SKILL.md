@@ -1,42 +1,42 @@
 ---
 name: verify
-description: 'Use right before calling work done, fixed, finished, or passing, and before a commit or PR. Checks the claim against fresh output. Modifies no files.'
+description: 'Use right before calling work done, fixed, finished, or passing, and before committing or opening a PR: "verify", "are we done", "check before commit". Audits scope and checks every completion claim against fresh post-edit output. Modifies no files.'
 ---
 
 # verify
 
 > Cut one open before you serve the plate.
 
-Serves: **Steam** (nothing is done without fresh proof). Read only.
+Serves: **Steam** (nothing is done without fresh proof), **Wrap** (nothing leaks past the wrapper). Read only.
 
 ## Steps
 
-1. Write the exact claim ("the login tests pass").
-2. Pick **one action** that proves it: a command, a test, a run.
-3. Run it **after the last edit**. Earlier output does not count.
-4. Read all of it. Trust the producer's status, not a pipe's exit code. Confirm the intended tests ran; zero tests is not a pass.
+1. **Audit the wrapper.** Run `git status` and `git diff --stat` (plus `git diff` where needed) against the agreed `Done when` or plan folds. Flag stray files, leftover debug probes, out-of-scope edits, or skipped requirements before running checks.
+2. **State the full claim.** Write the complete readiness claim covering every `Done when` condition — never narrow the claim to a single easy test to score a pass.
+3. **Run fresh checks after the last edit.** Execute the proving commands (tests, typecheck/lint, or build as applicable to the change). Output from before the last edit never counts.
+4. **Read the real output.** Trust the runner's summary, not a truncated pipe's exit code. Confirm the intended tests actually executed (0 tests run is not a pass). Compare failures against any pre-existing baseline failures recorded earlier in the session: zero new regressions with unchanged, explicitly named baseline failures can grade `COOKED`; any new failure grades `BURNT`.
 
 ## Grade
 
 | Grade | Meaning |
 |---|---|
-| COOKED | The output supports the claim as worded |
-| HALF | Only part was checked; say what is missing |
-| BURNT | It failed; quote the real output |
-| RAW | Not run, or only pre-edit output exists |
+| COOKED | Wrapper is clean and fresh post-edit output proves every part of the claim (any pre-existing baseline failures are unchanged and named) |
+| HALF | Only part of the claim or checks ran, or wrapper scope has unreviewed drift; state exactly what is missing |
+| BURNT | A check failed or regressed, or a required behavior is broken; quote the failing output |
+| RAW | Checks were not run after the last edit |
 
 ## Done when
 
-The claim has one grade backed by output from after the last edit.
+The full completion claim has one honest grade backed by diff audit and output generated after the last edit.
 
 ## Never
 
-Edit files to make the check pass, round HALF up to COOKED, or dress RAW as "should work".
+Edit files to make a check pass, narrow the claim to dodge failing checks, round `HALF` up to `COOKED`, or dress `RAW` as "should work".
 
 ## Receipt
 
 ```
-Result:   COOKED | HALF | BURNT | RAW: <claim>
-Evidence: the command and the relevant output
-Next:     COOKED: commit. BURNT: debug. HALF or RAW: run the missing check, then verify again
+Result:   COOKED | HALF | BURNT | RAW: <full claim>
+Evidence: git status/diff check + command(s) and relevant fresh output (noting any unchanged baseline failures)
+Next:     COOKED: commit. BURNT: debug. HALF or RAW: run or finish what is missing, then verify again
 ```
