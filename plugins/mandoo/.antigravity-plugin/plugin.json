@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "mandoo",
   "displayName": "mandoo",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Small, honest, fully cooked work, from request to commit.",
   "author": {
     "name": "kimmandoo",
