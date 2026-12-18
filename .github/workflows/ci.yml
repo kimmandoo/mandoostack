@@ -17,5 +17,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Check generated manifests are up to date
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check generated files are up to date
         run: node scripts/render.mjs --check
+      - name: Check the Hermes entry point
+        run: python3 scripts/check_hermes.py
