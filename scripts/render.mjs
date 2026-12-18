@@ -17,18 +17,47 @@ function emit(rel, content) {
   writeFileSync(path, text);
 }
 
+function unquote(file, key, raw) {
+  if (raw.startsWith("'")) {
+    if (raw.length < 2 || !raw.endsWith("'")) throw new Error(`${file}: unterminated single-quoted ${key}`);
+    return raw.slice(1, -1).replace(/''/g, "'");
+  }
+  if (raw.startsWith('"')) {
+    if (raw.length < 2 || !raw.endsWith('"')) throw new Error(`${file}: unterminated double-quoted ${key}`);
+    return JSON.parse(raw);
+  }
+  return raw;
+}
+
 function frontmatter(file) {
   const text = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
   const match = text.match(/^---\n([\s\S]*?)\n---\n/);
   if (!match) throw new Error(`${file}: missing frontmatter`);
+  const lines = match[1].split("\n");
   const fields = {};
-  for (const line of match[1].split("\n")) {
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line.trim() || line.trim().startsWith("#")) continue;
     const at = line.indexOf(":");
-    if (at < 0) continue;
-    let value = line.slice(at + 1).trim();
-    if (value.startsWith("'") && value.endsWith("'")) value = value.slice(1, -1).replace(/''/g, "'");
-    else if (value.startsWith('"') && value.endsWith('"')) value = JSON.parse(value);
-    fields[line.slice(0, at).trim()] = value;
+    if (at < 0) throw new Error(`${file}: malformed frontmatter line "${line}"`);
+    const key = line.slice(0, at).trim();
+    const raw = line.slice(at + 1).trim();
+    if (/^[>|][+-]?$/.test(raw)) {
+      const block = [];
+      while (i + 1 < lines.length && (/^\s+/.test(lines[i + 1]) || lines[i + 1] === "")) {
+        block.push(lines[++i]);
+      }
+      const nonEmpty = block.filter((l) => l.trim().length > 0);
+      if (!nonEmpty.length) throw new Error(`${file}: empty block scalar for "${key}"`);
+      const indent = Math.min(...nonEmpty.map((l) => l.match(/^\s*/)[0].length));
+      const stripped = block.map((l) => l.slice(indent));
+      const joined = raw.startsWith(">")
+        ? stripped.join("\n").replace(/([^\n])\n([^\n])/g, "$1 $2")
+        : stripped.join("\n");
+      fields[key] = raw.endsWith("-") ? joined.replace(/\n+$/, "") : joined.replace(/\n*$/, "\n");
+    } else {
+      fields[key] = unquote(file, key, raw);
+    }
   }
   return fields;
 }
@@ -43,12 +72,14 @@ const pluginInfo = cfg.plugins.map((p) => {
   if (orphan) throw new Error(`${p.path}/skills/${orphan.name}: folder has no SKILL.md; add one or delete the folder`);
   const skills = dirs
     .map((d) => {
-      const fm = frontmatter(join(skillsDir, d.name, "SKILL.md"));
+      const skillFile = join(skillsDir, d.name, "SKILL.md");
+      const fm = frontmatter(skillFile);
       if (fm.name !== d.name) throw new Error(`${p.path}/skills/${d.name}: name "${fm.name}" must match directory`);
-      if (!fm.description) throw new Error(`${p.path}/skills/${d.name}: missing description`);
+      if (!fm.description || !fm.description.trim()) throw new Error(`${p.path}/skills/${d.name}: missing description`);
       return d.name;
     });
   if (p.logo && !existsSync(join(root, p.path, p.logo))) throw new Error(`${p.path}: logo ${p.logo} not found`);
+  if (!existsSync(join(root, p.path, "README.md"))) throw new Error(`${p.path}: README.md not found`);
   return { ...p, skills };
 });
 
@@ -66,6 +97,7 @@ for (const p of pluginInfo) {
     $schema: "https://antigravity.google/schemas/v1/plugin.json",
     name: p.name, displayName: p.displayName, version, description, author, homepage, repository, license, keywords,
     ...(p.logo && { logo: p.logo }),
+    ...(p.suggestedPrompts?.length && { suggestedPrompts: p.suggestedPrompts }),
   });
   emit(`${p.path}/.codex-plugin/plugin.json`, {
     name: p.name, version, description, keywords, author,

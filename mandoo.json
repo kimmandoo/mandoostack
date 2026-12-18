@@ -18,7 +18,12 @@
       "name": "mandoo",
       "displayName": "mandoo",
       "path": "plugins/mandoo",
-      "logo": "assets/logo.png"
+      "logo": "assets/logo.png",
+      "suggestedPrompts": [
+        "Recommend which mandoo route fits my current task",
+        "Clarify my request and confirm the wrapper before planning",
+        "Verify the current working-tree changes against fresh output"
+      ]
     }
   ],
   "homepage": "https://github.com/kimmandoo/mandoostack",

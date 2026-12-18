@@ -24,7 +24,7 @@ Full text: [PRINCIPLES.md](PRINCIPLES.md).
 ## The course
 
 ```
-clarify -> plan -> [grill-me] -> build -> tidy -> verify -> commit
+clarify -> plan -> [grill-me] -> build -> [tidy] -> verify -> commit
                                                       ^
                                             debug ----+
 [ ] = optional
@@ -36,11 +36,11 @@ clarify -> plan -> [grill-me] -> build -> tidy -> verify -> commit
 | `clarify` | Know the wrapper before you fill it. | The request is vague |
 | `plan` | Fold it on paper before you fold it in code. | Multi-step work |
 | `grill-me` | Squeeze the dumpling before steaming. | A plan you do not fully trust |
-| `build` | One pleat at a time, each one pressed shut. | An approved plan |
+| `build` | One pleat at a time, each one pressed shut. | An approved plan or confirmed one-fold wrapper |
 | `debug` | Find the tear in the wrapper, not just the puddle. | A failure with no known cause |
 | `tidy` | Less dough, same filling. | Code heavier than it needs to be |
 | `verify` | Cut one open before you serve the plate. | Right before "done" |
-| `commit` | One dumpling, one filling. | Changes ready to keep |
+| `commit` | One dumpling, one filling. | Verified changes ready to keep |
 
 `verify` gives one of four grades: **COOKED**, **HALF**, **BURNT**, or **RAW**.
 
@@ -62,17 +62,69 @@ agent's format but have not been install-tested.
 | Devin | `devin plugins install kimmandoo/mandoostack --yes` |
 
 Agents that read the [Agent Skills](https://agentskills.io) format can also load the skills without a
-plugin. Copy `plugins/mandoo/skills/*` into the agent's skills directory.
+plugin. Copy `plugins/mandoo/skills/*` into the agent's skills directory (such as `.agents/skills/`).
+
+## Uninstall
+
+| Agent | Uninstall |
+|---|---|
+| Claude Code | `claude plugin uninstall mandoo@mandoostack` then `claude plugin marketplace remove mandoostack` |
+| Codex | `codex plugin remove mandoo@mandoostack` then `codex plugin marketplace remove mandoostack` |
+| Cursor | Uninstall `mandoo` in the plugin UI, then `cursor-agent plugin marketplace remove mandoostack` |
+| Grok | `grok plugin uninstall mandoo` then `grok plugin marketplace remove mandoostack` |
+| Kimi Code | `/plugins remove mandoo` (or press `D` on `mandoo` in the `/plugins` Installed tab) |
+| Hermes Agent | `hermes plugins uninstall mandoo` |
+| Antigravity | `agy plugin uninstall mandoo` (or `/plugin uninstall mandoo`) |
+| omp | `omp plugin uninstall mandoo` then `omp plugin marketplace remove mandoostack` |
+| Devin | `devin plugins remove mandoostack` |
+
+For standalone skills copied without a plugin, remove those skill folders (`guide`, `clarify`, `plan`,
+`grill-me`, `build`, `debug`, `tidy`, `verify`, `commit`) from the agent's skills directory.
 
 ## Invoke
 
 | Agent | Form | Example |
 |---|---|---|
-| Claude Code, Devin | `/<plugin>:<skill>` | `/mandoo:guide` |
+| Claude Code, Antigravity, Devin | `/<plugin>:<skill>` | `/mandoo:guide` |
 | Codex | `$<skill>` | `$guide` |
-| Cursor, Antigravity | `/` then pick by name | `/guide` |
+| Cursor (or standalone skills) | `/<skill>` | `/guide` |
 | Hermes Agent | `<plugin>:<skill>` | `mandoo:guide` |
 | omp | `/skill:<skill>` | `/skill:guide` |
+
+In Antigravity, installing as a plugin namespaces skills as `/mandoo:<skill>`, keeping `/mandoo:plan`
+and `/mandoo:grill-me` distinct from Antigravity's built-in `/plan` and `/grill-me` commands.
+
+## Examples
+
+Examples below use `/mandoo:<skill>`; swap in your agent's form from **Invoke** (`$<skill>`, `/<skill>`,
+`mandoo:<skill>`, or `/skill:<skill>`).
+
+| Skill | Example prompt | What it does |
+|---|---|---|
+| `guide` | `/mandoo:guide We need webhook retries, and two payment tests are already red.` | Checks `git status`, separates the failing tests from the feature work, and recommends one route. |
+| `clarify` | `/mandoo:clarify Add rate limiting to the public API.` | Reads existing code first, asks up to 4 decision-changing questions, and locks a confirmed wrapper (`Goal`, `Targets`, `In / Out`, `Done when`, `Defaults`). |
+| `plan` | `/mandoo:plan Rate-limit /v1/* per API key with a sliding window.` | Writes small folds backed by `file:line` facts and verified check commands, modifying no repo files. |
+| `grill-me` | `/mandoo:grill-me Stress-test the rate-limit plan before we build.` | Verifies code premises, challenges fragile assumptions (up to 4 forks per round), and records verdicts in a ledger. |
+| `build` | `/mandoo:build Implement the approved rate-limit plan.` | Records pre-existing baseline failures, executes one fold at a time with its check, and stops if reality breaks the plan. |
+| `debug` | `/mandoo:debug Checkout intermittently returns 409 on retry.` | Reproduces and measures the failure, narrows 2–3 suspects with probes, fixes the root cause, and adds a regression test. |
+| `tidy` | `/mandoo:tidy` *(or `/mandoo:tidy src/billing/retry.ts`)* | Simplifies only the current `git diff` hunks (or named target), keeps *why* comments, and matches the test baseline. |
+| `verify` | `/mandoo:verify Are the rate-limit changes ready to commit?` | Audits `git status`/`git diff` against the wrapper, runs fresh post-edit checks, and grades **COOKED**, **HALF**, **BURNT**, or **RAW**. |
+| `commit` | `/mandoo:commit` | Matches `git log` style, guards secrets, stages explicit paths or hunks, checks each split commit, and writes atomic local commits. |
+
+A full course from vague request to commit:
+
+```text
+/mandoo:clarify Add per-tenant webhook signing
+/mandoo:plan
+/mandoo:grill-me
+/mandoo:build
+/mandoo:tidy
+/mandoo:verify
+# Result:   COOKED: per-tenant HMAC signing matches wrapper; 14/14 webhook tests and typecheck pass
+# Evidence: git status clean of strays; `npm test -- webhook && npm run typecheck` (0 errors)
+# Next:     commit
+/mandoo:commit
+```
 
 ## Write a skill
 
@@ -81,7 +133,7 @@ Every skill uses the same layout:
 ```
 ---
 name: <folder name>
-description: 'Use when ... : "trigger", "phrases". What it never does.'
+description: 'Use when ... : "trigger", "phrases". Don''t use for ... . What it never does.'
 ---
 # <name>
 > One-line motto.
@@ -92,9 +144,9 @@ Serves: **Rule** (gloss), ...
 ## Receipt   (Result / Evidence / Next)
 ```
 
-1. Write `plugins/mandoo/skills/<skill>/SKILL.md`, and add the skill to the table under The course and to `guide`.
-2. Run `node scripts/render.mjs`. It checks every skill's frontmatter and generates every agent manifest and `plugin.yaml`.
-3. Run `node scripts/render.mjs --check` in CI or a pre-commit hook. It fails when a generated file is stale.
+1. Write `plugins/mandoo/skills/<skill>/SKILL.md`, and add the skill to the tables under **The course** and **Examples** (in both `README.md` and `plugins/mandoo/README.md`) and to `guide`.
+2. Run `node scripts/render.mjs`. It checks every skill's frontmatter, verifies plugin assets and `plugins/mandoo/README.md`, and generates every agent manifest and `plugin.yaml`.
+3. Run `node scripts/render.mjs --check` (and `agy plugin validate --strict plugins/mandoo` when `agy` is installed) in CI or a pre-commit hook.
 
 Generated files carry no hand edits: the `.<agent>-plugin/` manifests and `plugins/mandoo/plugin.yaml`.
 Change `mandoo.json` and rerender instead.
