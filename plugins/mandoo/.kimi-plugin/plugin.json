@@ -1,0 +1,21 @@
+{
+  "name": "mandoo",
+  "version": "0.2.0",
+  "description": "Small, honest, fully cooked work, from request to commit.",
+  "keywords": [
+    "mandoostack",
+    "agent-skills",
+    "workflow"
+  ],
+  "homepage": "https://github.com/kimmandoo/mandoostack",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "kimmandoo",
+    "url": "https://github.com/kimmandoo"
+  },
+  "skills": "./skills",
+  "interface": {
+    "displayName": "mandoo",
+    "shortDescription": "Small, honest, fully cooked work, from request to commit."
+  }
+}

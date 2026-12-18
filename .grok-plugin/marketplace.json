@@ -1,0 +1,24 @@
+{
+  "name": "mandoostack",
+  "description": "Small, honest, fully cooked work, from request to commit.",
+  "owner": {
+    "name": "kimmandoo"
+  },
+  "plugins": [
+    {
+      "name": "mandoo",
+      "description": "Small, honest, fully cooked work, from request to commit.",
+      "category": "Coding",
+      "version": "0.2.0",
+      "keywords": [
+        "mandoostack",
+        "agent-skills",
+        "workflow"
+      ],
+      "source": {
+        "type": "local",
+        "path": "./plugins/mandoo"
+      }
+    }
+  ]
+}
