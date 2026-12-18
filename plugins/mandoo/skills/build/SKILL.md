@@ -15,6 +15,8 @@ An approved plan, a confirmed one-fold wrapper from `clarify` (naming `Targets` 
 
 Before the first fold, run the plan's existing checks and record exact pre-existing failing test or command names. Pre-existing failures are reported verbatim so `verify` and `commit` can distinguish them from regressions — never blamed on this change and never silently fixed.
 
+A fold whose change already exists in the code is marked done with its check output, not rewritten.
+
 ## Each fold
 
 1. Make the fold's change. Nothing outside the plan.

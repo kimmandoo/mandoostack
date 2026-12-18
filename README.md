@@ -27,7 +27,7 @@ Full text: [PRINCIPLES.md](PRINCIPLES.md).
 clarify -> plan -> [grill-me] -> build -> [tidy] -> verify -> commit
                                                       ^
                                             debug ----+
-[ ] = optional
+[ ] = optional; handoff pauses or resumes at any step
 ```
 
 | Skill | Motto | When |
@@ -41,6 +41,7 @@ clarify -> plan -> [grill-me] -> build -> [tidy] -> verify -> commit
 | `tidy` | Less dough, same filling. | Code heavier than it needs to be |
 | `verify` | Cut one open before you serve the plate. | Right before "done" |
 | `commit` | One dumpling, one filling. | Verified changes ready to keep |
+| `handoff` | Freeze it labeled, so the next cook can steam it. | Work pauses, or resumes after a gap |
 
 `verify` gives one of four grades: **COOKED**, **HALF**, **BURNT**, or **RAW**.
 
@@ -79,7 +80,7 @@ plugin. Copy `plugins/mandoo/skills/*` into the agent's skills directory (such a
 | Devin | `devin plugins remove mandoostack` |
 
 For standalone skills copied without a plugin, remove those skill folders (`guide`, `clarify`, `plan`,
-`grill-me`, `build`, `debug`, `tidy`, `verify`, `commit`) from the agent's skills directory.
+`grill-me`, `build`, `debug`, `tidy`, `verify`, `commit`, `handoff`) from the agent's skills directory.
 
 ## Invoke
 
@@ -110,6 +111,7 @@ Examples below use `/mandoo:<skill>`; swap in your agent's form from **Invoke** 
 | `tidy` | `/mandoo:tidy` *(or `/mandoo:tidy src/billing/retry.ts`)* | Simplifies only the current `git diff` hunks (or named target), keeps *why* comments, and matches the test baseline. |
 | `verify` | `/mandoo:verify Are the rate-limit changes ready to commit?` | Audits `git status`/`git diff` against the wrapper, runs fresh post-edit checks, and grades **COOKED**, **HALF**, **BURNT**, or **RAW**. |
 | `commit` | `/mandoo:commit` | Matches `git log` style, guards secrets, stages explicit paths or hunks, checks each split commit, and writes atomic local commits. |
+| `handoff` | `/mandoo:handoff We stop here; another agent continues tomorrow.` | Reads `git status`/`git diff --stat`, packs the wrapper, fold position, baseline failures, last proof, and open forks into one note, and names the resume step. |
 
 A full course from vague request to commit:
 

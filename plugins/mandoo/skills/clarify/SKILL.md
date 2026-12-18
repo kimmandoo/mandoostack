@@ -11,7 +11,7 @@ Serves: **Wrap** (touch only what was asked), **Fill** (facts from reading, clai
 
 ## Steps
 
-1. Read first. Locate candidate files and existing behavior; never ask what the code or docs already answer.
+1. Read first. Locate candidate files and existing behavior; never ask what the code or docs already answer. If the code already does what was asked, show the evidence and stop instead of inventing work.
 2. Filter ambiguity. Keep only questions whose answer changes a decision; settle minor details as stated defaults.
 3. Ask what remains, at most four per round through the harness's question tool (or plain chat when there is none), each with concrete options and a `(Recommended)` choice first. Emit no receipt on intermediate question rounds.
 4. Write the wrapper (with concrete target paths from reading) and get explicit confirmation:
@@ -26,7 +26,7 @@ Defaults:    what you assumed
 
 ## Done when
 
-No remaining question would change a decision, and the user explicitly confirmed the wrapper.
+No remaining question would change a decision, and the user explicitly confirmed the wrapper (or the request was shown to be already met).
 
 ## Never
 
@@ -35,7 +35,7 @@ Edit code, treat silence as confirmation, or print a receipt mid-interview befor
 ## Receipt
 
 ```
-Result:   wrapper confirmed | paused with open: <questions>
-Evidence: target files read and the user's confirmation
-Next:     plan, or build when Targets + Done when define one checkable change
+Result:   wrapper confirmed | already met | paused with open: <questions>
+Evidence: target files read and the user's confirmation (or file:line showing it is already met)
+Next:     plan, or build when Targets + Done when define one checkable change; nothing when already met
 ```

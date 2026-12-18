@@ -15,7 +15,7 @@ Serves: **Fill** (facts from reading, claims from running), **Serve** (end with 
 clarify -> plan -> [grill-me] -> build -> [tidy] -> verify -> commit
                                                       ^
                                             debug ----+
-[ ] = optional
+[ ] = optional; handoff pauses or resumes at any step
 ```
 
 | You have | Start with |
@@ -28,6 +28,7 @@ clarify -> plan -> [grill-me] -> build -> [tidy] -> verify -> commit
 | Working changes heavier than they need to be | `tidy` |
 | A "done" claim or changes awaiting proof | `verify` |
 | Verified changes ready to keep | `commit` |
+| Work pausing, or resuming after a gap | `handoff` |
 
 ## Steps
 

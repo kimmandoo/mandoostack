@@ -24,7 +24,7 @@ The reproduction passes (for a flaky failure, across enough runs to beat the mea
 
 ## Never
 
-Swallow an error, route around symptoms with a guard that hides bad state, weaken a test's assertion to force green, or ship a "probably this" fix.
+Swallow an error, route around symptoms with a guard that hides bad state, weaken a test's assertion to force green, ship a "probably this" fix, count a green rerun as a fix, or label a failure pre-existing or flaky without measured evidence.
 
 ## Receipt
 

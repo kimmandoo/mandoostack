@@ -15,6 +15,7 @@ Serves: **Steam** (nothing is done without fresh proof), **Wrap** (nothing leaks
 2. **State the full claim.** Write the complete readiness claim covering every `Done when` condition — never narrow the claim to a single easy test to score a pass.
 3. **Run fresh checks after the last edit.** Execute the proving commands (tests, typecheck/lint, or build as applicable to the change). Output from before the last edit never counts.
 4. **Read the real output.** Trust the runner's summary, not a truncated pipe's exit code. Confirm the intended tests actually executed (0 tests run is not a pass). Compare failures against any pre-existing baseline failures recorded earlier in the session: zero new regressions with unchanged, explicitly named baseline failures can grade `COOKED`; any new failure grades `BURNT`.
+5. **Match proof to the claim.** An absence claim ("no callers left", "nothing else uses it") counts only when the search finished without error over the intended scope; capped or truncated results are a lower bound, not a total. Reading source proves what the code says, not what the running build does: when the claimed layer was never exercised, grade `HALF` and name the missing layer.
 
 ## Grade
 
