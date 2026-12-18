@@ -1,21 +1,19 @@
 ---
 name: plan
-description: 'Use when multi-step work needs an implementation plan: "plan this", "how should we build it". Don''t use for vague goals without settled scope (use clarify) or executing approved steps (use build). Writes the plan only; changes no repo files.'
+description: 'Use when work spans several steps and should be laid out before any code changes: "plan this", "how should we build it". Don''t use for vague goals without settled scope (use clarify) or executing approved steps (use build). Writes the plan only; changes no repo files.'
 ---
 
 # plan
 
 > Fold it on paper before you fold it in code.
 
-Serves: **Pleat** (small steps, each checked), **Fill** (facts from reading, claims from running).
-
 ## Weigh it
 
 - **One fold**: doable and checkable in one pass. One paragraph naming `file:line`, the change, and the exact check.
 - **Few folds**: at most one decision, low risk. A numbered list of folds, each with its exact check.
-- **Full pleat**: anything else. The form below. When unsure, go heavier.
+- **Full plan**: anything else. Use the form below. When unsure, pick the heavier form.
 
-## Full pleat
+## Full plan
 
 ```
 ## Goal / Done when
@@ -27,15 +25,15 @@ Serves: **Pleat** (small steps, each checked), **Fill** (facts from reading, cla
 
 ## Rules
 
-- Facts and proposals live in different sections. No claims about unread code.
-- Every fold names a real check: an actual command, test filter, or observable output verified to exist (read-only probes such as `--help`, test listing, or dry checks are encouraged; never invent commands or write "run the tests").
-- Replace cleanly: when many internal callers exist, migrate them across small checkable folds if needed, leaving zero shims or dead paths by the final fold. Public interfaces with outside callers change only by explicit decision.
-- When amending a plan after `grill-me` or user feedback, rewrite the affected sections cleanly instead of tacking on addenda.
+- Facts and proposals live in separate sections. No claims about code you have not read.
+- Every fold names a real check: a command, test filter, or observable output confirmed to exist (read-only probes such as `--help`, listing tests, or dry runs are encouraged). Never invent a command or write "run the tests". Without a test suite, the check is an observable run as described in **Proof without a test suite** in PRINCIPLES.md.
+- Replace cleanly: when many internal callers exist, move them over in small checkable folds, and leave no shims or dead paths after the final fold. Public interfaces with outside callers change only by an explicit decision.
+- When amending after `grill-me` or user feedback, rewrite the affected sections; do not append addenda.
 - No `TODO` or "later". Anything blocked is marked `BLOCKED` with its reason.
 
 ## Done when
 
-The plan is presented and the user approves it (or asks for `grill-me` / revisions).
+The plan is presented and the user approves it (or asks for `grill-me` or revisions).
 
 ## Never
 

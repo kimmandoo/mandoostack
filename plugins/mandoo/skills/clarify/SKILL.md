@@ -7,13 +7,11 @@ description: 'Use when a request is vague or its scope, target, or acceptance cr
 
 > Know the wrapper before you fill it.
 
-Serves: **Wrap** (touch only what was asked), **Fill** (facts from reading, claims from running).
-
 ## Steps
 
 1. Read first. Locate candidate files and existing behavior; never ask what the code or docs already answer. If the code already does what was asked, show the evidence and stop instead of inventing work.
 2. Filter ambiguity. Keep only questions whose answer changes a decision; settle minor details as stated defaults.
-3. Ask what remains, at most four per round through the harness's question tool (or plain chat when there is none), each with concrete options and a `(Recommended)` choice first. Emit no receipt on intermediate question rounds.
+3. Ask what remains, at most four per round (so one reply can answer the whole round) through the harness's question tool (or plain chat when there is none), each with concrete options and a `(Recommended)` choice first. Emit no receipt on intermediate question rounds.
 4. Write the wrapper (with concrete target paths from reading) and get explicit confirmation:
 
 ```

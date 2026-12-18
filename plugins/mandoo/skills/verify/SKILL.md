@@ -1,43 +1,45 @@
 ---
 name: verify
-description: 'Use right before calling work done, fixed, finished, or passing, and before committing or opening a PR: "verify", "are we done", "check before commit". Audits scope and checks every completion claim against fresh post-edit output. Modifies no files.'
+description: 'Use right before calling work done, fixed, finished, or passing, and before committing or opening a PR: "verify", "are we done", "check before commit". Audits scope and checks every completion claim against fresh post-edit output. Edits nothing itself; only the checks it runs may write build output.'
 ---
 
 # verify
 
 > Cut one open before you serve the plate.
 
-Serves: **Steam** (nothing is done without fresh proof), **Wrap** (nothing leaks past the wrapper). Read only.
+Edits no files itself. Build or test output written by the checks it runs is listed in the receipt.
 
 ## Steps
 
-1. **Audit the wrapper.** Run `git status` and `git diff --stat` (plus `git diff` where needed) against the agreed `Done when` or plan folds. Flag stray files, leftover debug probes, out-of-scope edits, or skipped requirements before running checks.
-2. **State the full claim.** Write the complete readiness claim covering every `Done when` condition — never narrow the claim to a single easy test to score a pass.
-3. **Run fresh checks after the last edit.** Execute the proving commands (tests, typecheck/lint, or build as applicable to the change). Output from before the last edit never counts.
-4. **Read the real output.** Trust the runner's summary, not a truncated pipe's exit code. Confirm the intended tests actually executed (0 tests run is not a pass). Compare failures against any pre-existing baseline failures recorded earlier in the session: zero new regressions with unchanged, explicitly named baseline failures can grade `COOKED`; any new failure grades `BURNT`.
-5. **Match proof to the claim.** An absence claim ("no callers left", "nothing else uses it") counts only when the search finished without error over the intended scope; capped or truncated results are a lower bound, not a total. Reading source proves what the code says, not what the running build does: when the claimed layer was never exercised, grade `HALF` and name the missing layer.
+1. **Audit the wrapper.** Compare `git status` and `git diff --stat` (and `git diff` where needed) with the agreed `Done when` or plan folds. Outside a git repository, audit the list of files changed in this session instead. Flag stray files, leftover debug probes, out-of-scope edits, and skipped requirements before running anything.
+2. **Write down the whole claim.** The readiness claim covers every `Done when` condition. Never shrink it to the one test that is easy to pass.
+3. **Run checks now.** Run the proving commands (tests, type check, lint, or build, whichever fit the change). Only output produced after the last edit counts. With no automated checks, use the observable run described in **Proof without a test suite** in PRINCIPLES.md.
+4. **Read the actual output.** Trust the runner's own summary, not the exit code of a truncated pipe. Confirm the intended tests ran; zero tests run is not a pass. Compare failures with the pre-existing failures recorded earlier in the session.
+5. **Match the proof to the claim.** An absence claim ("no callers left") counts only when the search completed over the intended scope; a capped or truncated result is a lower bound. Reading source shows what the code says, not what the running build does: when the layer the claim is about was never exercised, the grade is `HALF` and the missing layer is named.
 
 ## Grade
 
-| Grade | Meaning |
+Check the grades top to bottom; the first one that applies is the grade.
+
+| Grade | Applies when |
 |---|---|
-| COOKED | Wrapper is clean and fresh post-edit output proves every part of the claim (any pre-existing baseline failures are unchanged and named) |
-| HALF | Only part of the claim or checks ran, or wrapper scope has unreviewed drift; state exactly what is missing |
-| BURNT | A check failed or regressed, or a required behavior is broken; quote the failing output |
-| RAW | Checks were not run after the last edit |
+| BURNT | A check failed or regressed, or required behavior is broken. Quote the failing output. |
+| RAW | No check ran after the last edit. |
+| HALF | Some checks ran but not all, nothing executable exists for part of the claim, or the wrapper shows unreviewed drift. Name exactly what is missing. |
+| COOKED | The wrapper is clean and fresh output proves every part of the claim. Any pre-existing failures are unchanged and named. |
 
 ## Done when
 
-The full completion claim has one honest grade backed by diff audit and output generated after the last edit.
+The full claim has one grade, backed by the wrapper audit and by output produced after the last edit.
 
 ## Never
 
-Edit files to make a check pass, narrow the claim to dodge failing checks, round `HALF` up to `COOKED`, or dress `RAW` as "should work".
+Edit files to make a check pass, narrow the claim to avoid a failing check, round `HALF` up to `COOKED`, or present `RAW` as "should work".
 
 ## Receipt
 
 ```
 Result:   COOKED | HALF | BURNT | RAW: <full claim>
-Evidence: git status/diff check + command(s) and relevant fresh output (noting any unchanged baseline failures)
+Evidence: wrapper audit, command(s) run, and the relevant fresh output (with any unchanged pre-existing failures)
 Next:     COOKED: commit. BURNT: debug. HALF or RAW: run or finish what is missing, then verify again
 ```

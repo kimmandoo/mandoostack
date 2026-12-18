@@ -5,9 +5,7 @@ description: 'Use when an existing plan, design, or requirements set should be s
 
 # grill-me
 
-> Squeeze the dumpling before steaming. Find the leaks now.
-
-Serves: **Fill** (facts from reading, claims from running), **Wrap** (touch only what was asked).
+> Squeeze the dumpling before steaming.
 
 `clarify` settles what to build. `grill-me` assumes a plan or direction exists and tries to break it.
 
@@ -18,7 +16,7 @@ Serves: **Fill** (facts from reading, claims from running), **Wrap** (touch only
 3. **Filter for real leaks.** Open a fork only when a wrong assumption would invalidate a fold, break an invariant, or breach the wrapper. Drop nitpicks that do not alter the plan.
 4. **Keep a ledger.** Each fork gets an id, any prerequisite id, and a state (`open`, `answered`, `dropped`). Keep verified facts, your recommendation, and the user's verbatim words in separate slots.
 5. **Squeeze each fork.** State the assumption, give one concrete failure scenario (labeled hypothetical when it is), name what breaks, and put a recommended verdict first.
-6. **Ask at most four ready forks per round.** Order settled-prerequisite forks by blast radius and ask up to four through the harness's question tool (or plain chat when there is none). Hold extra ready forks as `open` in the ledger for the next round — never spill extra text questions outside the widget in the same turn, and emit no receipt mid-interview.
+6. **Ask at most four ready forks per round.** Order settled-prerequisite forks by blast radius and ask up to four (so one reply can answer the whole round) through the harness's question tool (or plain chat when there is none). Hold extra ready forks as `open` in the ledger for the next round — never add extra questions as plain text in the same turn, and emit no receipt mid-interview.
 7. **Fold in answers.** Settle only what was answered. Skipping keeps a fork `open`; only an explicit drop with its reason closes it.
 
 ## Ledger

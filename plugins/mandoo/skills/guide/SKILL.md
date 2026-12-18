@@ -1,55 +1,68 @@
 ---
 name: guide
-description: 'Use when the user does not know which mandoo skill fits or in what order: "where do I start", "which skill", "what next", "guide me". Recommends one route and runs none of it.'
+description: 'Use when the user is unsure which mandoo skill to use or in what order: "where do I start", "which skill", "what next", "guide me". Looks at the current state and names a skill sequence; executes none of it.'
 ---
 
 # guide
 
 > One route to the table, not the whole cookbook.
 
-Serves: **Fill** (facts from reading, claims from running), **Serve** (end with a receipt).
-
 ## The course
 
+<!-- render:course -->
 ```
 clarify -> plan -> [grill-me] -> build -> [tidy] -> verify -> commit
                                                       ^
                                             debug ----+
 [ ] = optional; handoff pauses or resumes at any step
 ```
+<!-- /render:course -->
 
-| You have | Start with |
+## Where to enter
+
+<!-- render:situations -->
+| Situation | Start with |
 |---|---|
-| A vague request | `clarify` |
-| A clear goal that takes several steps | `plan` |
+| The request is vague or its scope is unsettled | `clarify` |
+| A settled goal that takes several steps | `plan` |
 | A plan you do not fully trust | `grill-me` |
-| An approved plan or confirmed one-fold wrapper | `build` |
+| An approved plan or a confirmed one-fold wrapper | `build` |
 | A failure with no known cause | `debug` |
-| Working changes heavier than they need to be | `tidy` |
-| A "done" claim or changes awaiting proof | `verify` |
+| Changes heavier than they need to be | `tidy` |
+| A "done" claim that still needs proof | `verify` |
 | Verified changes ready to keep | `commit` |
 | Work pausing, or resuming after a gap | `handoff` |
+<!-- /render:situations -->
 
 ## Steps
 
-1. Inspect state first: check `git status` (and active plan or failure context in chat) so the route starts from what actually exists.
-2. Restate the situation in one sentence.
-3. Give one route using the harness's invocation form (`/mandoo:<skill>` in Claude Code, Antigravity, Devin; `$<skill>` in Codex; `/<skill>` in Cursor or standalone skills; `mandoo:<skill>` in Hermes; `/skill:<skill>` in omp), with one clause on why each step comes next.
-4. If two routes fit equally, ask the one question that separates them ("Is there an approved plan?").
-5. Name what must exist first and what proves the route finished.
+1. **Look before routing.** Read `git status` (outside a git repository, list the files changed in this session instead) and any wrapper, plan, or failing output already in the conversation.
+2. **Pick the entry.** Choose the first row of **Where to enter** that matches what you found, and cite the fact that matched it.
+3. **Lay out the sequence.** Follow the course from that entry. Give every step as a ready-to-run command in the user's agent, with a short reason it comes after the previous one. Command forms:
+
+<!-- render:invoke-list -->
+- Claude Code, Antigravity, Devin: `/<plugin>:<skill>`
+- omp: `/skill:<skill>`
+- Codex: `$<skill>`
+- Hermes Agent: `<plugin>:<skill>`
+- Cursor, standalone skills: `/<skill>`
+<!-- /render:invoke-list -->
+
+4. **Break ties with a question.** When two entries fit equally, ask the user the single question that decides between them (for example, "Has a plan already been approved?") instead of presenting both sequences.
+5. **Bound it.** Name the prerequisite for starting (an approved plan, a failing command) and the evidence that closes the sequence (tests passing, commits made).
 
 ## Done when
 
-The user has one route grounded in current state, its prerequisites, and its finish check.
+The user has one skill sequence tied to the state observed in step 1, with its entry condition and its finishing evidence.
 
 ## Never
 
-Run any step or mutate files. Start only when the user says so.
+Invoke any skill in the sequence or change files. The user starts the first step.
 
 ## Receipt
 
 ```
 Result:   route <skill> -> <skill> -> ...
-Evidence: git status and situation as restated
+Evidence: what step 1 observed, in one line
 Next:     <first skill>
 ```

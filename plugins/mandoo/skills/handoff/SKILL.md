@@ -1,13 +1,11 @@
 ---
 name: handoff
-description: 'Use when work pauses at a session boundary, another agent or person will pick it up, or work resumes after a gap: "hand off", "wrap up for now", "where were we", "catch me up". Don''t use to judge readiness (use verify) or to pick a route from scratch (use guide). Writes the note in chat; changes no repo files.'
+description: 'Use when a session ends with work unfinished, someone else will continue it, or work restarts after a break: "hand off", "wrap up for now", "where were we", "catch me up". Don''t use to judge readiness (use verify) or to pick a route from scratch (use guide). Writes the note in chat; changes no repo files.'
 ---
 
 # handoff
 
 > Freeze it labeled, so the next cook can steam it.
-
-Serves: **Serve** (end with a receipt), **Fill** (facts from reading, claims from running).
 
 ## Modes
 
@@ -16,7 +14,7 @@ Serves: **Serve** (end with a receipt), **Fill** (facts from reading, claims fro
 
 ## Pack
 
-1. Read current state: `git status -sb`, `git diff --stat`, and `git log -n 5 --oneline`.
+1. Read current state: `git status -sb`, `git diff --stat`, and `git log -n 5 --oneline`. Outside a git repository, list the files changed in this session with their paths instead.
 2. Gather from the session: the confirmed wrapper, the approved plan and fold position, recorded baseline failures, the last check run, open `grill-me` forks, and decisions with the user's verbatim words.
 3. Write the note:
 
@@ -35,7 +33,7 @@ Resume:      next skill and its first action
 
 ## Unpack
 
-1. Rerun `git status -sb` and `git diff --stat` and compare them with the note's `State`. Report any drift before anything else.
+1. Rerun the step 1 commands from **Pack** and check the results against the note's `State`. Report any drift before anything else.
 2. Treat `Last proof` as stale: any "done" claim needs a fresh `verify`.
 3. Name the `Resume` skill. Ask only if drift changes the route.
 
