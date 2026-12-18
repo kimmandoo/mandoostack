@@ -41,8 +41,8 @@ Edit repository files, mutate state, or commit.
 
 ## Receipt
 
-```
-Result:   plan approved | awaiting approval
-Evidence: the plan (inline or plan artifact) and verified check commands
-Next:     grill-me if trust is low, otherwise build
+```markdown
+> 🥟 **Result** plan approved | awaiting approval\
+> **Evidence** the plan (inline or plan artifact) and verified check commands\
+> **Next** grill-me if trust is low, otherwise build
 ```

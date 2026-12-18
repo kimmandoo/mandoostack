@@ -8,9 +8,9 @@ Full documentation: https://github.com/kimmandoo/mandoostack
 ## The course
 
 ```
-clarify -> plan -> [grill-me] -> build -> [tidy] -> verify -> commit
-                                                      ^
-                                            debug ----+
+clarify -> plan -> [grill-me] -> build -> [tidy] -> [review] -> verify -> commit
+                                                                  ^
+                                                        debug ----+
 [ ] = optional; handoff pauses or resumes at any step
 ```
 
@@ -23,6 +23,7 @@ clarify -> plan -> [grill-me] -> build -> [tidy] -> verify -> commit
 | `build` | An approved plan or a confirmed one-fold wrapper | *One fold at a time, each one pressed shut.* |
 | `debug` | A failure with no known cause | *Find the tear in the wrapper, not just the puddle.* |
 | `tidy` | Changes heavier than they need to be | *Less dough, same filling.* |
+| `review` | A change that should be attacked before it is trusted | *Bite like a critic, not a guest.* |
 | `verify` | A "done" claim that still needs proof | *Cut one open before you serve the plate.* |
 | `commit` | Verified changes ready to keep | *One dumpling, one filling.* |
 | `handoff` | Work pausing, or resuming after a gap | *Freeze it labeled, so the next cook can steam it.* |
@@ -55,6 +56,8 @@ Examples use `/mandoo:<skill>`; swap in your agent's form from **Invoke**.
   - Reproduces and measures the failure, narrows 2–3 suspects with probes, fixes the root cause, and adds a regression test.
 - **`tidy`**: `/mandoo:tidy src/billing/retry.ts`
   - Simplifies the named target (or only the current `git diff` hunks), keeps *why* comments, and matches the recorded baseline.
+- **`review`**: `/mandoo:review Tear apart the rate-limit diff before we verify.`
+  - Reads every changed hunk with its callers and tests, attacks it across eight vectors, proves each finding with a trigger, and rules **REJECT**, **REWORK**, or **PASS**.
 - **`verify`**: `/mandoo:verify Are the rate-limit changes ready to commit?`
   - Audits `git status`/`git diff` against the wrapper, runs fresh post-edit checks, and grades **COOKED**, **HALF**, **BURNT**, or **RAW**.
 - **`commit`**: `/mandoo:commit`
@@ -76,8 +79,8 @@ Examples use `/mandoo:<skill>`; swap in your agent's form from **Invoke**.
 
 Every skill ends its run with this block. A question round in the middle of `clarify` or `grill-me` is not the end of the run and needs no receipt.
 
-```
-Result:   one line, what is now true
-Evidence: the command and its output, or file:line
-Next:     the next skill, or "nothing"
+```markdown
+> 🥟 **Result** one line, what is now true\
+> **Evidence** the command and its output, or file:line\
+> **Next** the next skill, or "nothing"
 ```

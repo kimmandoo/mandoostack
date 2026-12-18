@@ -41,8 +41,8 @@ Change observable behavior, delete *why* comments, quietly fix bugs found along 
 
 ## Receipt
 
-```
-Result:   -n/+m lines; removed <..>, inlined <..>; listed <..>
-Evidence: baseline vs final check output
-Next:     verify
+```markdown
+> 🥟 **Result** -n/+m lines; removed <..>, inlined <..>; listed <..>\
+> **Evidence** baseline vs final check output\
+> **Next** verify
 ```

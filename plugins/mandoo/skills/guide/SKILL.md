@@ -11,9 +11,9 @@ description: 'Use when the user is unsure which mandoo skill to use or in what o
 
 <!-- render:course -->
 ```
-clarify -> plan -> [grill-me] -> build -> [tidy] -> verify -> commit
-                                                      ^
-                                            debug ----+
+clarify -> plan -> [grill-me] -> build -> [tidy] -> [review] -> verify -> commit
+                                                                  ^
+                                                        debug ----+
 [ ] = optional; handoff pauses or resumes at any step
 ```
 <!-- /render:course -->
@@ -29,6 +29,7 @@ clarify -> plan -> [grill-me] -> build -> [tidy] -> verify -> commit
 | An approved plan or a confirmed one-fold wrapper | `build` |
 | A failure with no known cause | `debug` |
 | Changes heavier than they need to be | `tidy` |
+| A change that should be attacked before it is trusted | `review` |
 | A "done" claim that still needs proof | `verify` |
 | Verified changes ready to keep | `commit` |
 | Work pausing, or resuming after a gap | `handoff` |
@@ -61,8 +62,8 @@ Invoke any skill in the sequence or change files. The user starts the first step
 
 ## Receipt
 
-```
-Result:   route <skill> -> <skill> -> ...
-Evidence: what step 1 observed, in one line
-Next:     <first skill>
+```markdown
+> 🥟 **Result** route <skill> -> <skill> -> ...\
+> **Evidence** what step 1 observed, in one line\
+> **Next** <first skill>
 ```

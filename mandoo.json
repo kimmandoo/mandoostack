@@ -33,31 +33,36 @@
       "name": "Wrap",
       "short": "Seal the scope. Nothing leaks past the wrapper.",
       "meaning": "Seal the scope. Touch only what was asked; nothing leaks past the wrapper.",
-      "breaks": "Drive-by refactors, \"while I'm here\" edits, scope creep"
+      "breaks": "Drive-by refactors, \"while I'm here\" edits, scope creep",
+      "ko": "범위를 봉한다. 피 밖으로 새는 것은 없다."
     },
     {
       "name": "Fill",
       "short": "Real filling only. Facts from reading, claims from running.",
       "meaning": "Real filling only. Facts come from reading, claims from running.",
-      "breaks": "Guessing about unread code, padding, invented commands"
+      "breaks": "Guessing about unread code, padding, invented commands",
+      "ko": "진짜 소만 넣는다. 사실은 읽어서, 주장은 실행해서."
     },
     {
       "name": "Pleat",
       "short": "Small folds, each checked before the next.",
       "meaning": "Small folds. Each step is small and checked before the next.",
-      "breaks": "Big-bang changes, unchecked chains of edits"
+      "breaks": "Big-bang changes, unchecked chains of edits",
+      "ko": "작은 주름. 한 단계씩 확인하고 다음으로."
     },
     {
       "name": "Steam",
       "short": "Not served raw. Nothing is done until fresh output proves it.",
       "meaning": "Not served raw. Nothing is \"done\" until output produced after the last edit proves it.",
-      "breaks": "\"Should work\", stale test runs, partial results called complete"
+      "breaks": "\"Should work\", stale test runs, partial results called complete",
+      "ko": "날것으로 내지 않는다. 새 출력이 증명하기 전엔 끝이 아니다."
     },
     {
       "name": "Serve",
       "short": "Every skill ends with a receipt: Result, Evidence, Next.",
       "meaning": "Hand it over plainly. Every skill ends with a receipt.",
-      "breaks": "Vague summaries, hidden failures, no next step"
+      "breaks": "Vague summaries, hidden failures, no next step",
+      "ko": "모든 스킬은 영수증으로 끝난다: Result, Evidence, Next."
     }
   ],
   "skills": [
@@ -65,61 +70,133 @@
       "name": "guide",
       "when": "You do not know where to start",
       "example": "/mandoo:guide We need webhook retries, and two payment tests are already red.",
-      "does": "Checks `git status`, separates the failing tests from the feature work, and names the skill sequence to run."
+      "does": "Checks `git status`, separates the failing tests from the feature work, and names the skill sequence to run.",
+      "ko": {
+        "when": "어디서 시작할지 모를 때",
+        "motto": "요리책 전체가 아니라, 식탁까지 가는 길 하나.",
+        "example": "/mandoo:guide 웹훅 재시도를 넣어야 하는데 결제 테스트 두 개가 이미 빨간불이야.",
+        "does": "`git status`를 확인하고, 실패 중인 테스트와 기능 작업을 분리해, 실행할 스킬 순서를 정해 줍니다."
+      }
     },
     {
       "name": "clarify",
       "when": "The request is vague or its scope is unsettled",
       "example": "/mandoo:clarify Add rate limiting to the public API.",
-      "does": "Reads existing code first, asks up to 4 decision-changing questions, and locks a confirmed wrapper (`Goal`, `Targets`, `In / Out`, `Done when`, `Defaults`)."
+      "does": "Reads existing code first, asks up to 4 decision-changing questions, and locks a confirmed wrapper (`Goal`, `Targets`, `In / Out`, `Done when`, `Defaults`).",
+      "ko": {
+        "when": "요청이 모호하거나 범위가 정해지지 않았을 때",
+        "motto": "소를 넣기 전에 피부터 알자.",
+        "example": "/mandoo:clarify 공개 API에 rate limiting 추가해줘.",
+        "does": "기존 코드를 먼저 읽고, 결정을 바꾸는 질문만 최대 4개 던진 뒤, 확정된 wrapper(`Goal`, `Targets`, `In / Out`, `Done when`, `Defaults`)를 고정합니다."
+      }
     },
     {
       "name": "plan",
       "when": "A settled goal that takes several steps",
       "example": "/mandoo:plan Rate-limit /v1/* per API key with a sliding window.",
-      "does": "Writes small folds backed by `file:line` facts and verified check commands, modifying no repo files."
+      "does": "Writes small folds backed by `file:line` facts and verified check commands, modifying no repo files.",
+      "ko": {
+        "when": "여러 단계가 필요한, 범위가 정해진 목표",
+        "motto": "코드로 빚기 전에 종이 위에서 먼저 빚는다.",
+        "example": "/mandoo:plan API 키별로 /v1/* 에 슬라이딩 윈도우 rate limit 적용.",
+        "does": "`file:line` 근거와 검증된 체크 명령이 붙은 작은 fold들로 계획을 쓰며, 레포 파일은 건드리지 않습니다."
+      }
     },
     {
       "name": "grill-me",
       "when": "A plan you do not fully trust",
       "example": "/mandoo:grill-me Stress-test the rate-limit plan before we build.",
-      "does": "Verifies code premises, challenges fragile assumptions (up to 4 forks per round), and records verdicts in a ledger."
+      "does": "Verifies code premises, challenges fragile assumptions (up to 4 forks per round), and records verdicts in a ledger.",
+      "ko": {
+        "when": "완전히 믿기 어려운 계획",
+        "motto": "찌기 전에 꾹 눌러 본다.",
+        "example": "/mandoo:grill-me 빌드 전에 rate-limit 계획 좀 털어줘.",
+        "does": "코드상의 전제를 검증하고, 깨지기 쉬운 가정을 라운드당 최대 4개 분기로 따져 묻고, 판정을 원장(ledger)에 기록합니다."
+      }
     },
     {
       "name": "build",
       "when": "An approved plan or a confirmed one-fold wrapper",
       "example": "/mandoo:build Implement the approved rate-limit plan.",
-      "does": "Records pre-existing baseline failures, executes one fold at a time with its check, and stops if reality breaks the plan."
+      "does": "Records pre-existing baseline failures, executes one fold at a time with its check, and stops if reality breaks the plan.",
+      "ko": {
+        "when": "승인된 계획, 또는 확정된 단일 fold wrapper",
+        "motto": "한 번에 한 주름씩, 하나하나 꼭 눌러 붙인다.",
+        "example": "/mandoo:build 승인된 rate-limit 계획 구현해줘.",
+        "does": "기존 실패를 베이스라인으로 기록하고, fold를 하나씩 체크와 함께 실행하며, 현실이 계획과 어긋나면 멈춥니다."
+      }
     },
     {
       "name": "debug",
       "when": "A failure with no known cause",
       "example": "/mandoo:debug Checkout intermittently returns 409 on retry.",
-      "does": "Reproduces and measures the failure, narrows 2–3 suspects with probes, fixes the root cause, and adds a regression test."
+      "does": "Reproduces and measures the failure, narrows 2–3 suspects with probes, fixes the root cause, and adds a regression test.",
+      "ko": {
+        "when": "원인을 모르는 실패",
+        "motto": "국물 웅덩이 말고, 피가 찢어진 곳을 찾는다.",
+        "example": "/mandoo:debug 결제 재시도 때 가끔 409가 떠.",
+        "does": "실패를 재현하고 측정한 뒤, 용의자 2~3개를 프로브로 좁히고, 근본 원인을 고쳐 회귀 테스트를 추가합니다."
+      }
     },
     {
       "name": "tidy",
       "when": "Changes heavier than they need to be",
       "example": "/mandoo:tidy src/billing/retry.ts",
-      "does": "Simplifies the named target (or only the current `git diff` hunks), keeps *why* comments, and matches the recorded baseline."
+      "does": "Simplifies the named target (or only the current `git diff` hunks), keeps *why* comments, and matches the recorded baseline.",
+      "ko": {
+        "when": "필요 이상으로 무거운 변경",
+        "motto": "피는 줄이고, 소는 그대로.",
+        "example": "/mandoo:tidy src/billing/retry.ts",
+        "does": "지정한 대상(또는 현재 `git diff` 헝크만)을 단순화하고, *왜* 주석은 남기며, 기록한 베이스라인과 결과를 맞춥니다."
+      }
+    },
+    {
+      "name": "review",
+      "when": "A change that should be attacked before it is trusted",
+      "example": "/mandoo:review Tear apart the rate-limit diff before we verify.",
+      "does": "Reads every changed hunk with its callers and tests, attacks it across eight vectors, proves each finding with a trigger, and rules **REJECT**, **REWORK**, or **PASS**.",
+      "ko": {
+        "when": "믿기 전에 공격해 봐야 할 변경",
+        "motto": "손님 말고 비평가처럼 깨문다.",
+        "example": "/mandoo:review verify 전에 rate-limit diff 박살내 봐.",
+        "does": "변경된 헝크를 호출부·테스트와 함께 모두 읽고, 8가지 공격 벡터로 두드린 뒤, 발견마다 트리거로 증명해 **REJECT**, **REWORK**, **PASS**로 판정합니다."
+      }
     },
     {
       "name": "verify",
       "when": "A \"done\" claim that still needs proof",
       "example": "/mandoo:verify Are the rate-limit changes ready to commit?",
-      "does": "Audits `git status`/`git diff` against the wrapper, runs fresh post-edit checks, and grades **COOKED**, **HALF**, **BURNT**, or **RAW**."
+      "does": "Audits `git status`/`git diff` against the wrapper, runs fresh post-edit checks, and grades **COOKED**, **HALF**, **BURNT**, or **RAW**.",
+      "ko": {
+        "when": "아직 증명이 필요한 \"완료\" 주장",
+        "motto": "내놓기 전에 하나 갈라 본다.",
+        "example": "/mandoo:verify rate-limit 변경, 커밋해도 돼?",
+        "does": "`git status`/`git diff`를 wrapper와 대조하고, 마지막 수정 이후의 새 체크를 돌려 **COOKED**, **HALF**, **BURNT**, **RAW**로 등급을 매깁니다."
+      }
     },
     {
       "name": "commit",
       "when": "Verified changes ready to keep",
       "example": "/mandoo:commit",
-      "does": "Matches `git log` style, guards secrets, stages explicit paths or hunks, checks each split commit, and writes atomic local commits."
+      "does": "Matches `git log` style, guards secrets, stages explicit paths or hunks, checks each split commit, and writes atomic local commits.",
+      "ko": {
+        "when": "검증을 마치고 남길 변경",
+        "motto": "만두 하나에 소 하나.",
+        "example": "/mandoo:commit",
+        "does": "`git log` 스타일을 따르고, 시크릿을 막고, 경로나 헝크를 명시적으로 스테이징하고, 분할 커밋마다 따로 확인해 원자적 로컬 커밋을 만듭니다."
+      }
     },
     {
       "name": "handoff",
       "when": "Work pausing, or resuming after a gap",
       "example": "/mandoo:handoff We stop here; another agent continues tomorrow.",
-      "does": "Reads `git status`/`git diff --stat`, packs the wrapper, fold position, baseline failures, last proof, and open forks into one note, and names the resume step."
+      "does": "Reads `git status`/`git diff --stat`, packs the wrapper, fold position, baseline failures, last proof, and open forks into one note, and names the resume step.",
+      "ko": {
+        "when": "작업을 멈추거나, 공백 후 다시 시작할 때",
+        "motto": "라벨 붙여 얼려 두면, 다음 요리사가 바로 찐다.",
+        "example": "/mandoo:handoff 여기까지 하고, 내일은 다른 에이전트가 이어서 할 거야.",
+        "does": "`git status`/`git diff --stat`을 읽고 wrapper, fold 위치, 베이스라인 실패, 마지막 증거, 열린 분기를 노트 하나에 담아 재개 지점을 정합니다."
+      }
     }
   ],
   "invoke": [

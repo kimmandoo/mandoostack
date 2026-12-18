@@ -32,8 +32,8 @@ Edit code, treat silence as confirmation, or print a receipt mid-interview befor
 
 ## Receipt
 
-```
-Result:   wrapper confirmed | already met | paused with open: <questions>
-Evidence: target files read and the user's confirmation (or file:line showing it is already met)
-Next:     plan, or build when Targets + Done when define one checkable change; nothing when already met
+```markdown
+> 🥟 **Result** wrapper confirmed | already met | paused with open: <questions>\
+> **Evidence** target files read and the user's confirmation (or file:line showing it is already met)\
+> **Next** plan, or build when Targets + Done when define one checkable change; nothing when already met
 ```

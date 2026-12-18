@@ -38,8 +38,8 @@ Edit files to make a check pass, narrow the claim to avoid a failing check, roun
 
 ## Receipt
 
-```
-Result:   COOKED | HALF | BURNT | RAW: <full claim>
-Evidence: wrapper audit, command(s) run, and the relevant fresh output (with any unchanged pre-existing failures)
-Next:     COOKED: commit. BURNT: debug. HALF or RAW: run or finish what is missing, then verify again
+```markdown
+> 🥟 **Result** COOKED | HALF | BURNT | RAW: <full claim>\
+> **Evidence** wrapper audit, command(s) run, and the relevant fresh output (with any unchanged pre-existing failures)\
+> **Next** COOKED: commit. BURNT: debug. HALF or RAW: run or finish what is missing, then verify again
 ```

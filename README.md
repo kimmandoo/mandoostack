@@ -11,11 +11,12 @@
   <a href="#install">Install</a> ·
   <a href="#usage">Usage</a> ·
   <a href="#the-mandoo-way">Principles</a> ·
-  <a href="CHANGELOG.md">Changelog</a>
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="README.ko.md">한국어</a>
 </p>
 
-Ten agent skills that take a coding task step by step: clarify scope, plan small verifiable folds,
-stress-test assumptions, build, debug, tidy, grade proof, and write atomic local commits.
+Eleven agent skills that take a coding task step by step: clarify scope, plan small verifiable folds,
+stress-test assumptions, build, debug, tidy, attack the diff, grade proof, and write atomic local commits.
 
 Install-tested in **Claude Code**, **Codex**, **omp**, and **Antigravity**, with experimental manifests
 for Cursor, Devin, Grok, Hermes Agent, and Kimi Code.
@@ -24,9 +25,9 @@ for Cursor, Devin, Grok, Hermes Agent, and Kimi Code.
 
 <!-- render:course -->
 ```
-clarify -> plan -> [grill-me] -> build -> [tidy] -> verify -> commit
-                                                      ^
-                                            debug ----+
+clarify -> plan -> [grill-me] -> build -> [tidy] -> [review] -> verify -> commit
+                                                                  ^
+                                                        debug ----+
 [ ] = optional; handoff pauses or resumes at any step
 ```
 <!-- /render:course -->
@@ -41,6 +42,7 @@ clarify -> plan -> [grill-me] -> build -> [tidy] -> verify -> commit
 | `build` | An approved plan or a confirmed one-fold wrapper | *One fold at a time, each one pressed shut.* |
 | `debug` | A failure with no known cause | *Find the tear in the wrapper, not just the puddle.* |
 | `tidy` | Changes heavier than they need to be | *Less dough, same filling.* |
+| `review` | A change that should be attacked before it is trusted | *Bite like a critic, not a guest.* |
 | `verify` | A "done" claim that still needs proof | *Cut one open before you serve the plate.* |
 | `commit` | Verified changes ready to keep | *One dumpling, one filling.* |
 | `handoff` | Work pausing, or resuming after a gap | *Freeze it labeled, so the next cook can steam it.* |
@@ -140,12 +142,16 @@ Examples below use `/mandoo:<skill>`; swap in your agent's form from **Invoke**.
 /mandoo:grill-me
 /mandoo:build
 /mandoo:tidy
+/mandoo:review
 /mandoo:verify
-# Result:   COOKED: per-tenant HMAC signing matches wrapper; 14/14 webhook tests and typecheck pass
-# Evidence: git status clean of strays; `npm test -- webhook && npm run typecheck` (0 errors)
-# Next:     commit
 /mandoo:commit
 ```
+
+`verify` serves its receipt before `commit`:
+
+> 🥟 **Result** COOKED: per-tenant HMAC signing matches wrapper; 14/14 webhook tests and typecheck pass\
+> **Evidence** git status clean of strays; `npm test -- webhook && npm run typecheck` (0 errors)\
+> **Next** commit
 
 ### Skill-by-skill prompts
 
@@ -164,6 +170,8 @@ Examples below use `/mandoo:<skill>`; swap in your agent's form from **Invoke**.
   - Reproduces and measures the failure, narrows 2–3 suspects with probes, fixes the root cause, and adds a regression test.
 - **`tidy`**: `/mandoo:tidy src/billing/retry.ts`
   - Simplifies the named target (or only the current `git diff` hunks), keeps *why* comments, and matches the recorded baseline.
+- **`review`**: `/mandoo:review Tear apart the rate-limit diff before we verify.`
+  - Reads every changed hunk with its callers and tests, attacks it across eight vectors, proves each finding with a trigger, and rules **REJECT**, **REWORK**, or **PASS**.
 - **`verify`**: `/mandoo:verify Are the rate-limit changes ready to commit?`
   - Audits `git status`/`git diff` against the wrapper, runs fresh post-edit checks, and grades **COOKED**, **HALF**, **BURNT**, or **RAW**.
 - **`commit`**: `/mandoo:commit`
@@ -197,13 +205,17 @@ Full rules, including how proof works without a test suite or outside git: [PRIN
 - **HALF** — only part of the checks ran, a layer went unexercised, or scope drifted
 - **COOKED** — scope is clean and fresh post-edit output proves every claim
 
-Every skill ends its run with a three-line receipt:
+`review` rules **REJECT** (any TORN finding), **REWORK** (SOGGY only), or **PASS**. Every finding needs a `file:line`, a concrete trigger, and the damage it causes; a suspicion with no trigger is dropped.
 
-```text
-Result:   one line, what is now true
-Evidence: the command and its output, or file:line
-Next:     the next skill, or "nothing"
+Every skill ends its run with a three-line receipt, printed as Markdown:
+
+<!-- render:receipt -->
+```markdown
+> 🥟 **Result** one line, what is now true\
+> **Evidence** the command and its output, or file:line\
+> **Next** the next skill, or "nothing"
 ```
+<!-- /render:receipt -->
 
 ## Contributing
 
@@ -230,8 +242,8 @@ description: 'Use when ... : "trigger", "phrases". Don''t use for ... . What it 
 ```
 
 1. Write `plugins/mandoo/skills/<skill>/SKILL.md`. Keep frontmatter values on one line each; quote any value containing `: ` or ` #`.
-2. Add the skill to `skills` in `mandoo.json` (`when`, `example`, `does`) in course order.
-3. Run `node scripts/render.mjs` to validate skills and update all manifests, `plugin.yaml`, `__init__.py`, `plugins/mandoo/README.md`, and `<!-- render:... -->` blocks.
+2. Add the skill to `skills` in `mandoo.json` (`when`, `example`, `does`, plus `ko` with `when`, `motto`, `example`, `does` for README.ko.md) in course order.
+3. Run `node scripts/render.mjs` to validate skills and update all manifests, `plugin.yaml`, `__init__.py`, `plugins/mandoo/README.md`, and `<!-- render:... -->` blocks (including those in README.ko.md).
 4. CI checks `node scripts/render.mjs --check` and `python3 scripts/check_hermes.py`.
 
 </details>

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- New `review` skill: a hostile, evidence-only review of a diff, branch, PR, or named files. Attacks eight vectors, requires a `file:line`, trigger, and damage for every finding (TORN, SOGGY, LUMPY), and rules REJECT, REWORK, or PASS. Optional course step between `tidy` and `verify`.
+- Receipts are now printed as a Markdown blockquote (`> 🥟 **Result** ...`) with hard line breaks instead of a plain three-line block. The template lives in one `receipt` render block.
+- README.ko.md: Korean README. Its tables and examples render from new `ko` fields in `mandoo.json`; a missing translation fails the render.
+
 ## 0.3.0
 
 - `build` starts only from an approved plan or a confirmed one-fold wrapper; other requests go back to `plan` or `clarify`.

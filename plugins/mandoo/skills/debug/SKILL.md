@@ -26,8 +26,8 @@ Swallow an error, hide bad state behind a guard, weaken an assertion to get gree
 
 ## Receipt
 
-```
-Result:   cause: <one sentence>; fixed at <file:line>
-Evidence: reproduction output before -> after, plus the regression test or reproduction runs
-Next:     verify
+```markdown
+> 🥟 **Result** cause: <one sentence>; fixed at <file:line>\
+> **Evidence** reproduction output before -> after, plus the regression test or reproduction runs\
+> **Next** verify
 ```

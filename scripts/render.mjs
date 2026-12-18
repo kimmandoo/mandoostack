@@ -96,26 +96,41 @@ const table = (head, rows) =>
 
 const COURSE = [
   "```",
-  "clarify -> plan -> [grill-me] -> build -> [tidy] -> verify -> commit",
-  "                                                      ^",
-  "                                            debug ----+",
+  "clarify -> plan -> [grill-me] -> build -> [tidy] -> [review] -> verify -> commit",
+  "                                                                  ^",
+  "                                                        debug ----+",
   "[ ] = optional; handoff pauses or resumes at any step",
   "```",
   "",
 ].join("\n");
 
+// The receipt is printed as Markdown (not in a code block); a trailing `\` is a
+// CommonMark hard break that keeps the three lines from merging into one.
 const RECEIPT = [
-  "```",
-  "Result:   one line, what is now true",
-  "Evidence: the command and its output, or file:line",
-  'Next:     the next skill, or "nothing"',
+  "```markdown",
+  "> 🥟 **Result** one line, what is now true\\",
+  "> **Evidence** the command and its output, or file:line\\",
+  '> **Next** the next skill, or "nothing"',
   "```",
   "",
 ].join("\n");
 
+// Every skill and rule carries a `ko` translation for README.ko.md; a missing one fails the render.
+function requireKo(cfg, skills) {
+  for (const r of cfg.rules) if (!r.ko) die(`mandoo.json rule "${r.name}": missing "ko"`);
+  for (const s of skills) {
+    const missing = ["when", "motto", "example", "does"].filter((k) => !s.ko?.[k]);
+    if (missing.length) die(`mandoo.json skill "${s.name}": missing ko.${missing.join(", ko.")}`);
+  }
+}
+
 function blocksFor(cfg, skills) {
   return {
     course: COURSE,
+    receipt: RECEIPT,
+    "skills-ko": table(["스킬", "언제", "모토"], skills.map((s) => [`\`${s.name}\``, s.ko.when, `*${s.ko.motto}*`])),
+    "rules-short-ko": table(["규칙", "뜻"], cfg.rules.map((r) => [`**${r.name}**`, r.ko])),
+    "examples-ko": skills.map((s) => `- **\`${s.name}\`**: \`${s.ko.example}\`\n  - ${s.ko.does}`).join("\n") + "\n",
     rules: table(["Rule", "Meaning", "Breaks when"], cfg.rules.map((r) => [`**${r.name}**`, r.meaning, r.breaks])),
     "rules-short": table(["Rule", "Meaning"], cfg.rules.map((r) => [`**${r.name}**`, r.short])),
     "rules-list": cfg.rules.map((r) => `- **${r.name}**: ${r.meaning}`).join("\n") + "\n",
@@ -282,13 +297,15 @@ const cfg = JSON.parse(load("mandoo.json"));
 if (cfg.plugins.length !== 1) die("docs blocks assume exactly one plugin in mandoo.json");
 const plugin = cfg.plugins[0];
 const skills = skillsOf(plugin, cfg.skills);
+requireKo(cfg, skills);
 const blocks = blocksFor(cfg, skills);
 
 renderPlugin(cfg, plugin, skills);
 renderMarketplaces(cfg);
 put(`${plugin.path}/README.md`, pluginReadme(cfg, plugin, blocks));
-fillBlocks("README.md", blocks, ["rules-short", "course", "skills", "invoke", "examples"]);
-fillBlocks("PRINCIPLES.md", blocks, ["rules"]);
+fillBlocks("README.md", blocks, ["rules-short", "course", "skills", "invoke", "examples", "receipt"]);
+fillBlocks("README.ko.md", blocks, ["rules-short-ko", "course", "skills-ko", "invoke", "examples-ko", "receipt"]);
+fillBlocks("PRINCIPLES.md", blocks, ["rules", "receipt"]);
 fillBlocks("PROMPT.md", blocks, ["rules-list", "course"]);
 fillBlocks(`${plugin.path}/skills/guide/SKILL.md`, blocks, ["course", "situations", "invoke-list"]);
 findLeftovers([".", plugin.path]);

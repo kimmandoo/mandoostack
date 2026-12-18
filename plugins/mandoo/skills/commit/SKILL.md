@@ -39,8 +39,8 @@ Push, `--amend`, rebase, `--no-verify`, or edit code without limit to force a ho
 
 ## Receipt
 
-```
-Result:   n commits | stopped: <reason>
-Evidence: git log --oneline -<n> and git status -sb
-Next:     nothing, or push when the user asks
+```markdown
+> 🥟 **Result** n commits | stopped: <reason>\
+> **Evidence** git log --oneline -<n> and git status -sb\
+> **Next** nothing, or push when the user asks
 ```

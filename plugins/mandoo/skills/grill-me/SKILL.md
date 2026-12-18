@@ -38,8 +38,8 @@ Write files or code, pad the ledger with low-impact nitpicks, spill more than fo
 
 ## Receipt
 
-```
-Result:   n answered, n dropped, 0 open | paused: blocked on <ids>
-Evidence: the final ledger
-Next:     plan (to amend decisions) or build (if plan held as-is)
+```markdown
+> 🥟 **Result** n answered, n dropped, 0 open | paused: blocked on <ids>\
+> **Evidence** the final ledger\
+> **Next** plan (to amend decisions) or build (if plan held as-is)
 ```

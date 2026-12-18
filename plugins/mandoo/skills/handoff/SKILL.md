@@ -47,8 +47,8 @@ Write the note into a repo file unless the user asks (then name the path), commi
 
 ## Receipt
 
-```
-Result:   packed | unpacked: in sync | unpacked: drift <what changed>
-Evidence: git status -sb and git diff --stat output, plus the note
-Next:     the Resume skill
+```markdown
+> 🥟 **Result** packed | unpacked: in sync | unpacked: drift <what changed>\
+> **Evidence** git status -sb and git diff --stat output, plus the note\
+> **Next** the Resume skill
 ```

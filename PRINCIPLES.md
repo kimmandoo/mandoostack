@@ -19,11 +19,15 @@ A *fold* is one small step of work; **Pleat** is the rule that work moves one fo
 
 Every skill ends its run with this block, and nothing replaces it. A question round in the middle of a run (in `clarify` or `grill-me`) is not the end and needs no receipt.
 
+<!-- render:receipt -->
+```markdown
+> 🥟 **Result** one line, what is now true\
+> **Evidence** the command and its output, or file:line\
+> **Next** the next skill, or "nothing"
 ```
-Result:   one line, what is now true
-Evidence: the command and its output, or file:line
-Next:     the next skill, or "nothing"
-```
+<!-- /render:receipt -->
+
+Print it as Markdown, not inside a code block, and keep the `\` at the end of the first two lines so they stay on separate lines. Commands and paths inside it go in `inline code`.
 
 A failed or blocked run still gets a receipt. Its Result line says so.
 

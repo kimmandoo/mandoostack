@@ -32,8 +32,8 @@ Commit, push, or open a pull request, and never widen the work past the plan, un
 
 ## Receipt
 
-```
-Result:   n/n folds done | stopped at fold k: <reason>
-Evidence: each fold's check and output; recorded pre-existing failures (or "none")
-Next:     tidy if the diff left dead code, duplicated logic, or single-use wrappers; otherwise verify
+```markdown
+> 🥟 **Result** n/n folds done | stopped at fold k: <reason>\
+> **Evidence** each fold's check and output; recorded pre-existing failures (or "none")\
+> **Next** tidy if the diff left dead code, duplicated logic, or single-use wrappers; review for a hostile pass on risky changes; otherwise verify
 ```
